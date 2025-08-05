@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowboxAI - Style Together Gorgeous</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glow-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .btn-glow {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hidden-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sparkle {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sparkle::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 20px;
+            animation: sparkle 2s infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: rotate(0deg); }
+            50% { opacity: 1; transform: rotate(180deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full">
+        <!-- Welcome Section -->
+        <div id="welcomeSection" class="glow-card rounded-3xl p-8 mb-8 text-center sparkle">
+            <h1 class="text-5xl font-bold gradient-text mb-4">Welcome to GlowboxAI!</h1>
+            <p class="text-2xl text-gray-700 mb-8">Let's style together Gorgeous ✨</p>
+            
+            <!-- Registration Form -->
+            <div class="max-w-md mx-auto">
+                <form id="registrationForm" class="space-y-6">
+                    <div>
+                        <label class="block text-left text-gray-700 font-semibold mb-2">Your Beautiful Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            required 
+                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-glow focus:outline-none transition-all duration-300"
+                            placeholder="Enter your gorgeous name"
+                        >
+                        <span id="nameError" class="text-red-500 text-sm hidden">Please enter your name</span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-left text-gray-700 font-semibold mb-2">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            required 
+                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-glow focus:outline-none transition-all duration-300"
+                            placeholder="your.email@example.com"
+                        >
+                        <span id="emailError" class="text-red-500 text-sm hidden">Please enter a valid email</span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-left text-gray-700 font-semibold mb-2">Phone Number</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            required 
+                            maxlength="10"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-glow focus:outline-none transition-all duration-300"
+                            placeholder="1234567890"
+                        >
+                        <span id="phoneError" class="text-red-500 text-sm hidden">Please enter a valid 10-digit phone number</span>
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        class="w-full btn-glow text-white font-bold py-4 px-8 rounded-xl text-lg"
+                    >
+                        ✨ Enter the Glow Zone ✨
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Features Section (Hidden Initially) -->
+        <div id="featuresSection" class="hidden-section">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold gradient-text mb-4">Your Style Journey Begins! 🌟</h2>
+                <p class="text-xl text-white">Choose your path to gorgeous transformation</p>
+                <div class="mt-4">
+                    <span class="text-white text-lg">Welcome back, </span>
+                    <span id="welcomeUserName" class="text-yellow-300 text-lg font-bold"></span>
+                    <span class="text-white text-lg">! ✨</span>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Random Recommendations -->
+                <div class="feature-card rounded-2xl p-6 text-center cursor-pointer" onclick="navigateToPage('skin.html')">
+                    <div class="text-6xl mb-4">🌸</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Random Recommendations</h3>
+                    <p class="text-gray-600 mb-4">Discover personalized beauty suggestions tailored just for you!</p>
+                    <div class="bg-white bg-opacity-50 rounded-lg py-2 px-4 inline-block">
+                        <span class="font-semibold text-gray-700">Explore Now →</span>
+                    </div>
+                </div>
+                
+                <!-- AI Chat -->
+                <div class="feature-card rounded-2xl p-6 text-center cursor-pointer" onclick="navigateToPage('chatai.html')">
+                    <div class="text-6xl mb-4">🤖</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">AI Chat Assistant</h3>
+                    <p class="text-gray-600 mb-4">Chat with our smart AI for instant beauty advice and tips!</p>
+                    <div class="bg-white bg-opacity-50 rounded-lg py-2 px-4 inline-block">
+                        <span class="font-semibold text-gray-700">Chat Now →</span>
+                    </div>
+                </div>
+                
+                <!-- Wardrobe Suggestions -->
+                <div class="feature-card rounded-2xl p-6 text-center cursor-pointer" onclick="navigateToPage('wardrobe.html')">
+                    <div class="text-6xl mb-4">👗</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Wardrobe Suggestions</h3>
+                    <p class="text-gray-600 mb-4">Get amazing outfit ideas that match your style perfectly!</p>
+                    <div class="bg-white bg-opacity-50 rounded-lg py-2 px-4 inline-block">
+                        <span class="font-semibold text-gray-700">Style Me →</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logout Option -->
+            <div class="text-center mt-8">
+                <button onclick="logout()" class="text-white hover:text-yellow-300 underline mr-4">
+                    Logout & Switch User
+                </button>
+                <button onclick="showAdminPanel()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-bold">
+                    🔐 ADMIN ACCESS
+                </button>
+                <div class="mt-2 text-sm text-yellow-200">
+                    Press Ctrl+Shift+A for quick admin access
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Panel (Hidden) -->
+        <div id="adminPanel" class="hidden glow-card rounded-3xl p-8 mb-8">
+            <h2 class="text-3xl font-bold gradient-text mb-6 text-center">🔐 Admin Panel</h2>
+            <div class="max-w-md mx-auto">
+
+                <input 
+                    type="password" 
+                    id="adminPassword" 
+                    placeholder="Enter admin password"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 input-glow focus:outline-none mb-4"
+                >
+                <button onclick="verifyAdmin()" class="w-full btn-glow text-white font-bold py-3 px-6 rounded-xl mb-4">
+                    📊 Download All Data
+                </button>
+                <button onclick="hideAdminPanel()" class="w-full bg-gray-500 text-white font-bold py-3 px-6 rounded-xl">
+                    Cancel
+                </button>
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">Total Submissions: <span id="submissionCount" class="font-bold">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is already logged in when page loads
+        window.addEventListener('load', function() {
+            const isLoggedIn = localStorage.getItem('glowboxai_logged_in');
+            const userName = localStorage.getItem('glowboxai_user_name');
+            
+            if (isLoggedIn === 'true' && userName) {
+                // User is already logged in, show features directly
+                document.getElementById('welcomeSection').style.display = 'none';
+                document.getElementById('featuresSection').style.display = 'block';
+                document.getElementById('welcomeUserName').textContent = userName;
+            }
+        });
+
+        // Form validation and submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            // Reset error messages
+            document.querySelectorAll('.text-red-500').forEach(el => el.classList.add('hidden'));
+            
+            let isValid = true;
+            
+            // Validate name
+            if (!name) {
+                document.getElementById('nameError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('emailError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate phone (exactly 10 digits)
+            const phoneRegex = /^\d{10}$/;
+            if (!phone || !phoneRegex.test(phone)) {
+                document.getElementById('phoneError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Save to CSV (simulated - in real app, send to backend)
+                saveToCSV(name, email, phone);
+                
+                // Mark user as logged in and save user data
+                localStorage.setItem('glowboxai_logged_in', 'true');
+                localStorage.setItem('glowboxai_user_name', name);
+                localStorage.setItem('glowboxai_user_email', email);
+                localStorage.setItem('glowboxai_user_phone', phone);
+                
+                // Show success message
+                showSuccessMessage();
+                
+                // Hide welcome section and show features
+                setTimeout(() => {
+                    document.getElementById('welcomeSection').style.display = 'none';
+                    document.getElementById('featuresSection').style.display = 'block';
+                    document.getElementById('welcomeUserName').textContent = name;
+                }, 1500);
+            }
+        });
+        
+        // Phone number input - only allow digits
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+        
+        // Save to CSV file (downloads to your computer)
+        function saveToCSV(name, email, phone) {
+            const timestamp = new Date().toISOString();
+            
+            // Get existing submissions from localStorage
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            
+            // Add new submission
+            const newSubmission = {
+                timestamp: timestamp,
+                name: name,
+                email: email,
+                phone: phone
+            };
+            submissions.push(newSubmission);
+            
+            // Save back to localStorage
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+            
+            // Create CSV content
+            let csvContent = 'Timestamp,Name,Email,Phone\n';
+            submissions.forEach(submission => {
+                csvContent += `"${submission.timestamp}","${submission.name}","${submission.email}","${submission.phone}"\n`;
+            });
+            
+            // Create and download CSV file
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'glowboxai_submissions.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            console.log('CSV file downloaded with all submissions');
+        }
+        
+        // Show success message
+        function showSuccessMessage() {
+            const form = document.getElementById('registrationForm');
+            form.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold text-green-600 mb-2">Welcome Gorgeous!</h3>
+                    <p class="text-gray-600">Your details have been saved securely. Get ready for your style transformation!</p>
+                </div>
+            `;
+        }
+        
+        // Navigation function
+        function navigateToPage(page) {
+            // Add loading animation
+            const clickedCard = event.currentTarget;
+            clickedCard.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                window.location.href = page;
+            }, 200);
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear login data
+            localStorage.removeItem('glowboxai_logged_in');
+            localStorage.removeItem('glowboxai_user_name');
+            localStorage.removeItem('glowboxai_user_email');
+            localStorage.removeItem('glowboxai_user_phone');
+            
+            // Reload page to show login form
+            window.location.reload();
+        }
+        
+        // Add floating particles effect
+        function createFloatingParticles() {
+            const particles = ['✨', '🌟', '💫', '⭐', '🌸', '💖'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.position = 'fixed';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = '100vh';
+                particle.style.fontSize = '20px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                particle.style.animation = 'float 4s linear forwards';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 4000);
+            }, 2000);
+        }
+        
+        // Add CSS for floating animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Start particle effect
+        createFloatingParticles();
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+Shift+A for admin access
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                e.preventDefault();
+                showAdminPanel();
+            }
+            
+            // Ctrl+Shift+D for direct download (if admin panel is open)
+            if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+                e.preventDefault();
+                if (!document.getElementById('adminPanel').classList.contains('hidden')) {
+                    downloadAllSubmissions();
+                }
+            }
+            
+            // Enter key in password field
+            if (e.key === 'Enter' && document.activeElement.id === 'adminPassword') {
+                verifyAdmin();
+            }
+        });
+        
+        // Admin functions
+        function showAdminPanel() {
+            document.getElementById('featuresSection').style.display = 'none';
+            document.getElementById('adminPanel').classList.remove('hidden');
+            updateSubmissionCount();
+            document.getElementById('adminPassword').focus();
+        }
+        
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('featuresSection').style.display = 'block';
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        function updateSubmissionCount() {
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            document.getElementById('submissionCount').textContent = submissions.length;
+        }
+        
+
+        
+        function verifyAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            const correctPassword = 'ilovemymom!'; // Change this to your secure password
+            
+            if (password === correctPassword) {
+                downloadAllSubmissions();
+                document.getElementById('adminPassword').value = '';
+                hideAdminPanel();
+            } else {
+                alert('❌ Incorrect password! Access denied.');
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+            }
+        }
+        
+        function downloadAllSubmissions() {
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            
+            if (submissions.length === 0) {
+                alert('📝 No submissions found yet.\n\nUsers need to register first to generate data.');
+                return;
+            }
+            
+            // Create CSV content with all submissions
+            let csvContent = 'Timestamp,Name,Email,Phone,Date_Registered\n';
+            submissions.forEach(submission => {
+                const date = new Date(submission.timestamp).toLocaleDateString();
+                csvContent += `"${submission.timestamp}","${submission.name}","${submission.email}","${submission.phone}","${date}"\n`;
+            });
+            
+            // Create and download CSV file
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `GlowboxAI_Submissions_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert(`✅ Successfully downloaded CSV file!\n\n📊 Total submissions: ${submissions.length}\n📁 File: GlowboxAI_Submissions_${new Date().toISOString().split('T')[0]}.csv\n\n💡 The file has been saved to your Downloads folder.`);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a491c31178c1ce',t:'MTc1NDM3ODgxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
